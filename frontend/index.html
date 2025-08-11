@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Tienda Online</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+   <div id="componente-header"></div>
+  <div id="componente-footer"></div>
+  <h1>🛒 Tienda Online</h1>
+  <div id="productos" class="productos-container"></div>
+<div id="usuario-info"></div>
+<script>
+  const usuarioInfo = document.getElementById('usuario-info');
+  const usuario = JSON.parse(localStorage.getItem('usuario'));
+
+  if (usuario) {
+    usuarioInfo.innerHTML = `
+      <p>👋 Hola, ${usuario.nombre} (<a href="#" id="logout">Cerrar sesión</a>)</p>
+    `;
+    document.getElementById('logout').addEventListener('click', () => {
+      localStorage.removeItem('usuario');
+      location.href = 'index.html'; // redirige donde prefieras
+    });
+  } else {
+    usuarioInfo.innerHTML = `
+      <a href="login.html">Iniciar sesión</a> | <a href="registro.html">Registrarse</a>
+    `;
+  }
+
+  fetch('components/header.html')
+    .then(res => res.text())
+    .then(html => {
+      document.getElementById('componente-header').innerHTML = html;
+    });
+    fetch('components/footer.html')
+  .then(res => res.text())
+  .then(html => {
+    document.getElementById('componente-footer').innerHTML = html;
+  });
+
+
+</script>
+<!-- Chat en tiempo real -->
+<div id="chat">
+  <h3>Chat en tiempo real</h3>
+  <div id="mensajes" style="border:1px solid #ccc; height:200px; overflow-y:auto;"></div>
+  <input type="text" id="mensajeInput" placeholder="Escribí tu mensaje">
+  <button onclick="enviarMensaje()">Enviar</button>
+</div>
+
+<!-- Socket.io cliente -->
+<script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+<script>
+  const socket = io('http://localhost:3001');
+
+  socket.on('connect', () => {
+    console.log('Conectado al servidor de chat');
+  });
+
+  socket.on('mensaje', (data) => {
+    const mensajesDiv = document.getElementById('mensajes');
+    mensajesDiv.innerHTML += `<p><strong>${data.usuario}:</strong> ${data.mensaje}</p>`;
+  });
+
+  function enviarMensaje() {
+    const input = document.getElementById('mensajeInput');
+    const mensaje = input.value;
+    socket.emit('mensaje', {
+      usuario: 'Cliente', // cambiar por usuario real si está logueado
+      mensaje
+    });
+    input.value = '';
+  }
+</script>
+
+  <script src="script.js"></script>
+  <script src="admin.js"></script>
+  <script src="carrito.js"></script>
+  <script src="login.js"></script>
+  <script src="comprobante.js"></script>
+  <script src="Producto.js"></script>
+  <script src="tienda.js"></script> 
+  
+</body>
+</html>

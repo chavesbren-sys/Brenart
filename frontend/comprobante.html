@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cargar comprobante - BrendArt</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header>
+    <img src="../public/logo.png" alt="Logo" class="logo">
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="tienda.html">Tienda</a>
+      <a href="carrito.html">Carrito 🛒<span id="contador-carrito">0</span></a>
+      <a href="login.html">Login</a>
+    </nav>
+    <div class="redes">
+      <a href="#">Instagram</a> | <a href="#">WhatsApp</a> | <a href="#">Facebook</a>
+    </div>
+  </header>
+
+  <main>
+    <h1>💳 Enviar comprobante de pago</h1>
+
+    <p><strong>Total de la compra:</strong> $<span id="total">0</span></p>
+
+    <form id="form-comprobante" enctype="multipart/form-data">
+      <label for="medio">Medio de pago:</label><br>
+      <select name="medio" id="medio">
+        <option value="mercadopago">MercadoPago</option>
+        <option value="transferencia">Transferencia</option>
+        <option value="efectivo">Efectivo</option>
+        <option value="cripto">Cripto</option>
+      </select><br><br>
+
+      <label for="archivo">Subí tu comprobante (imagen o PDF):</label><br>
+      <input type="file" name="archivo" id="archivo" accept="image/*,application/pdf" required><br><br>
+
+      <button type="submit">Enviar comprobante</button>
+    </form>
+
+    <p id="respuesta"></p>
+  </main>
+
+  <script src="js/comprobante.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Chat</title>
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <style>
+    #messages { list-style-type: none; padding: 0; }
+    #messages li { margin: 5px 0; background: #eee; padding: 5px; border-radius: 4px; }
+    #form { display: flex; gap: 5px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h2>Chat en vivo</h2>
+  <ul id="messages"></ul>
+  <form id="form">
+    <input id="input" autocomplete="off" placeholder="Escribí tu mensaje..." /><button>Enviar</button>
+  </form>
+
+  <script>
+    const socket = io("http://localhost:3001");
+
+    const form = document.getElementById("form");
+    const input = document.getElementById("input");
+    const messages = document.getElementById("messages");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      if (input.value) {
+        socket.emit("chat message", input.value);
+        input.value = "";
+      }
+    });
+
+    socket.on("chat message", function(msg) {
+      const item = document.createElement("li");
+      item.textContent = msg;
+      messages.appendChild(item);
+      window.scrollTo(0, document.body.scrollHeight);
+    });
+  </script>
+  <!-- Botón flotante -->
+<div id="chat-button" style="position: fixed; bottom: 20px; right: 20px; background: #6a0dad; color: white; padding: 10px 15px; border-radius: 50%; cursor: pointer; z-index: 999;">💬</div>
+
+<!-- Ventana de chat oculta -->
+<div id="chat-box" style="display: none; position: fixed; bottom: 80px; right: 20px; width: 300px; height: 400px; background: white; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.2); z-index: 999; overflow: hidden; display: flex; flex-direction: column;">
+  <div style="background: #6a0dad; color: white; padding: 10px;">Chat de ayuda</div>
+  <ul id="messages" style="flex: 1; overflow-y: auto; list-style: none; margin: 0; padding: 10px;"></ul>
+  <form id="form" style="display: flex; border-top: 1px solid #ddd;">
+    <input id="input" autocomplete="off" placeholder="Escribe..." style="flex: 1; border: none; padding: 10px;" />
+    <button style="background: #6a0dad; color: white; border: none; padding: 10px;">Enviar</button>
+  </form>
+</div>
+
+<!-- Script del chat -->
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<script>
+  const socket = io("http://localhost:3001"); // Cambia esto si tu backend está en otra URL
+
+  const chatButton = document.getElementById("chat-button");
+  const chatBox = document.getElementById("chat-box");
+  const form = document.getElementById("form");
+  const input = document.getElementById("input");
+  const messages = document.getElementById("messages");
+
+  chatButton.onclick = () => {
+    chatBox.style.display = chatBox.style.display === "none" ? "flex" : "none";
+  };
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    if (input.value) {
+      socket.emit("chat message", input.value);
+      input.value = "";
+    }
+  });
+
+  socket.on("chat message", function(msg) {
+    const item = document.createElement("li");
+    item.textContent = msg;
+    messages.appendChild(item);
+    messages.scrollTop = messages.scrollHeight;
+  });
+</script>
+
+    <script src="chat.js"></script>
+
+</body>
+</html>

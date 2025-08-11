@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Carrito - BrendArt</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+   <div id="componente-header"></div>
+  <div id="componente-footer"></div>
+  <header>
+    <img src="../public/logo.png" alt="Logo" class="logo">
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="tienda.html">Tienda</a>
+      <a href="carrito.html">Carrito 🛒<span id="contador-carrito">0</span></a>
+      <a href="login.html">Login</a>
+    </nav>
+    <div class="redes">
+      <a href="#">Instagram</a> | <a href="#">WhatsApp</a> | <a href="#">Facebook</a>
+    </div>
+  </header>
+<div id="usuario-info"></div>
+
+  <main>
+    <h1>🛒 Carrito de compras</h1>
+    <div id="carrito-contenedor"></div>
+
+    <h3>Total: $<span id="total">0</span></h3>
+    <button onclick="irAPagar()">Ir a pagar</button>
+  </main>
+<script>
+  const usuarioInfo = document.getElementById('usuario-info');
+  const usuario = JSON.parse(localStorage.getItem('usuario'));
+
+  if (usuario) {
+    usuarioInfo.innerHTML = `
+      <p>👋 Hola, ${usuario.nombre} (<a href="#" id="logout">Cerrar sesión</a>)</p>
+    `;
+    document.getElementById('logout').addEventListener('click', () => {
+      localStorage.removeItem('usuario');
+      location.href = 'index.html'; // redirige donde prefieras
+    });
+  } else {
+    usuarioInfo.innerHTML = `
+      <a href="login.html">Iniciar sesión</a> | <a href="registro.html">Registrarse</a>
+    `;
+  }
+  
+  fetch('components/header.html')
+    .then(res => res.text())
+    .then(html => {
+      document.getElementById('componente-header').innerHTML = html;
+    });
+
+    fetch('components/footer.html')
+  .then(res => res.text())
+  .then(html => {
+    document.getElementById('componente-footer').innerHTML = html;
+  });
+
+</script>
+
+  <script src="script.js"></script>
+  <script src="admin.js"></script>
+  <script src="carrito.js"></script>
+  <script src="login.js"></script>
+  <script src="comprobante.js"></script>
+  <script src="Producto.js"></script>
+  <script src="tienda.js"></script> 
+  
+</body>
+</html>

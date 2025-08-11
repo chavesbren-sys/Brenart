@@ -1,0 +1,31 @@
+<header style="display: flex; justify-content: space-between; align-items: center; padding: 10px;">
+  <div style="display: flex; align-items: center;">
+    <img src="../public/logo.png" alt="Logo" style="height: 50px; margin-right: 10px;">
+    <nav>
+      <a href="../index.html">Inicio</a> |
+      <a href="../tienda.html">Tienda</a> |
+      <a href="../carrito.html">Carrito</a> |
+      <a href="../admin.html">Admin</a>
+    </nav>
+  </div>
+  <div id="usuario-info"></div>
+</header>
+
+<script>
+  const usuario = JSON.parse(localStorage.getItem('usuario'));
+  const info = document.getElementById('usuario-info');
+
+  if (usuario) {
+    info.innerHTML = `
+      👋 ${usuario.nombre} | <a href="#" id="logout">Cerrar sesión</a>
+    `;
+    document.getElementById('logout').addEventListener('click', () => {
+      localStorage.removeItem('usuario');
+      location.href = '../index.html';
+    });
+  } else {
+    info.innerHTML = `
+      <a href="../login.html">Iniciar sesión</a> | <a href="../registro.html">Registrarse</a>
+    `;
+  }
+</script>

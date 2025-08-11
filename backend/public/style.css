@@ -1,0 +1,111 @@
+/* Estilo general */
+body {
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #fef6ff;
+  color: #333;
+}
+
+header {
+  background-color: #c084fc; /* Violeta */
+  padding: 20px;
+  color: white;
+  text-align: center;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+section {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.productos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.producto {
+  border: 2px solid #a78bfa; /* Lila */
+  padding: 20px;
+  width: 200px;
+  border-radius: 10px;
+  background-color: #fff0f6; /* Rosa claro */
+}
+
+.producto img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+button {
+  background-color: #60a5fa; /* Azul */
+  color: white;
+  border: none;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #3b82f6;
+}
+
+#carrito {
+  background-color: #f0f9ff;
+  padding: 20px;
+}
+
+
+#carrito {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  background-color: #ffffffdd;
+  border: 2px solid #ccc;
+  padding: 15px;
+  border-radius: 10px;
+  width: 250px;
+  z-index: 999;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+#carrito h2 {
+  font-size: 1.2rem;
+  margin-top: 0;
+}
+
+#carrito button {
+  margin-top: 10px;
+  width: 100%;
+}
+
+.metodo-pago {
+  background: #f9f9f9;
+  padding: 1rem;
+  margin: 1rem 0;
+  border-left: 5px solid #9146ff;
+  border-radius: 10px;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+}

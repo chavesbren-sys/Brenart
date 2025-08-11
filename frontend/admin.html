@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel Admin - BrendArt</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div id="componente-header"></div>
+  <div id="componente-footer"></div>
+
+  <header>
+    <img src="../public/logo.png" alt="Logo" class="logo">
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="tienda.html">Tienda</a>
+      <a href="carrito.html">Carrito</a>
+      <a href="admin.html">Panel Admin</a>
+    </nav>
+    <div class="redes">
+      <a href="#">Instagram</a> | <a href="#">WhatsApp</a> | <a href="#">Facebook</a>
+    </div>
+  </header>
+
+  <div id="usuario-info"></div>
+
+  <main>
+    <h1>📦 Panel de Administración</h1>
+
+    <form id="form-producto" enctype="multipart/form-data">
+      <input type="text" name="nombre" placeholder="Nombre" required><br>
+      <input type="number" name="precio" placeholder="Precio" required><br>
+      <input type="number" name="cantidad" placeholder="Cantidad" required><br>
+      <textarea name="descripcion" placeholder="Descripción"></textarea><br>
+      <input type="file" name="imagen" accept="image/*" required><br><br>
+      <button type="submit">Cargar producto</button>
+    </form>
+
+    <p id="respuesta"></p>
+
+    <h2>📋 Productos cargados</h2>
+    <div id="lista-productos" class="grid-productos"></div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Mostrar info usuario
+      const usuarioInfo = document.getElementById('usuario-info');
+      const usuario = JSON.parse(localStorage.getItem('usuario'));
+
+      if (usuario) {
+        usuarioInfo.innerHTML = `
+          <p>👋 Hola, ${usuario.nombre} (<a href="#" id="logout">Cerrar sesión</a>)</p>
+        `;
+        document.getElementById('logout').addEventListener('click', () => {
+          localStorage.removeItem('usuario');
+          location.href = 'index.html';
+        });
+      } else {
+        usuarioInfo.innerHTML = `
+          <a href="login.html">Iniciar sesión</a> | <a href="registro.html">Registrarse</a>
+        `;
+      }
+
+      // Cargar componentes
+      fetch('components/header.html')
+        .then(res => res.text())
+        .then(html => {
+          document.getElementById('componente-header').innerHTML = html;
+        });
+
+      fetch('components/footer.html')
+        .then(res => res.text())
+        .then(html => {
+          document.getElementById('componente-footer').innerHTML = html;
+        });
+    });
+  </script>
+
+  <script src="js/admin.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/login.js"></script>
+  <script src="js/comprobante.js"></script>
+  <script src="js/Producto.js"></script>
+  <script src="js/tienda.js"></script>
+</body>
+</html>

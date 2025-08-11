@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+</head>
+<body>
+ <div id="componente-header"></div>
+ <div id="componente-footer"></div>
+  <h1>🔐 Iniciar sesión</h1>
+  <form id="form-login">
+    <input type="email" name="email" placeholder="Email" required><br>
+    <input type="password" name="password" placeholder="Contraseña" required><br>
+    <button type="submit">Ingresar</button>
+  </form>
+  <p id="mensaje"></p>
+
+  <script>
+    const form = document.getElementById('form-login');
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const datos = Object.fromEntries(new FormData(form));
+
+      const res = await fetch('http://localhost:3000/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(datos)
+      });
+
+      const json = await res.json();
+
+      if (res.ok) {
+        localStorage.setItem('usuario', JSON.stringify(json.usuario));
+        location.href = 'admin.html';
+      } else {
+        document.getElementById('mensaje').innerText = json.error;
+      }
+    });
+
+
+  fetch('components/header.html')
+    .then(res => res.text())
+    .then(html => {
+      document.getElementById('componente-header').innerHTML = html;
+
+      fetch('components/footer.html')
+  .then(res => res.text())
+  .then(html => {
+    document.getElementById('componente-footer').innerHTML = html;
+  });
+
+    });
+  </script>
+
+   <script src="js/admin.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/login.js"></script>
+  <script src="js/comprobante.js"></script>
+  <script src="js/Producto.js"></script>
+  <script src="js/tienda.js"></script> 
+</body>
+</html>
